@@ -1,254 +1,288 @@
-# 👽 RAG PDFBot - V3 (FastAPI + Streamlit)
+<div align="center">
 
-This is the **production-ready refactor** of [rag-bot-chroma](https://github.com/Zlash65/rag-bot-chroma), introducing a real separation between frontend (UI) and backend (logic) using **Streamlit** and **FastAPI** respectively. This modular architecture helps in scaling, extending, and deploying the bot in real-world environments.
+# 🚀 RAG PDFBot V3 — Production-Ready AI PDF Chatbot
 
----
+### FastAPI + Streamlit Based Retrieval-Augmented Generation (RAG) System
 
-<details>
-  <summary> 🔗 Helpful Links </summary>
-
-- 🧑‍💻 [Version 1 - Basic RAG PDFBot (FAISS)](https://github.com/Zlash65/rag-bot-basic)
-- ✍️ [V1 Blog Walkthrough](https://dev.to/zlash65/building-a-rag-powered-pdf-chatbot-with-langchain-streamlit-and-faiss-9i9)
-
-- 🧑‍💻 [Version 2 - Modular Streamlit + Chroma](https://github.com/Zlash65/rag-bot-chroma)
-- ✍️ [V2 Blog Walkthrough](https://dev.to/zlash65/refactoring-rag-pdfbot-modular-design-with-langchain-streamlit-and-chromadb-41fn)
-
-- 🧑‍💻 [Version 3 - Streamlit + FastAPI](https://github.com/Zlash65/rag-bot-fastapi)
-- ✍️ [V3 Blog Walkthrough](https://dev.to/zlash65/rag-pdfbot-v3-from-prototype-to-production-ready-ish-58h7)
-
-</details>
+An intelligent PDF chatbot powered by modern LLMs, vector databases, and scalable API-driven architecture.
 
 ---
 
-## 🔄 What Changed from `rag-bot-chroma`
-
-| Feature | Version 2 | Version 3 |
-|--------|-------------|--------------|
-| Codebase | One Streamlit app | Split into `client/` + `server/` |
-| PDF Upload | In Streamlit | Async FastAPI API |
-| Chat | In Streamlit | Calls `/chat` API |
-| Vectorstore | In UI | Controlled by backend |
-| Model Options | Static | Dynamically fetched |
-| Inspector | In sidebar | Main panel toggle |
-| Splitting | `RecursiveTextSplitter` | `TokenTextSplitter` |
-| UX | Crude | Responsive, clear, downloadable |
-| Extendability | Hard | Easy to plug new LLMs, tools |
+![Demo GIF](/assets/rag-bot-fastapi.gif)
 
 ---
 
-## 🧪 How It Looks
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge\&logo=python)]()
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?style=for-the-badge\&logo=fastapi)]()
+[![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-red?style=for-the-badge\&logo=streamlit)]()
+[![RAG](https://img.shields.io/badge/Architecture-RAG-orange?style=for-the-badge)]()
 
-### Demo
-![demo-gif](/assets/rag-bot-fastapi.gif)
-
----
-
-## 🏗️ Architecture
-
-![architecture](/assets/rag-bot-fastapi-architecture.png)
+</div>
 
 ---
 
-## 🚀 Features
+# 📌 Overview
 
-- 📁 Upload multiple PDFs and chat with them
-- 🔌 Choose from Groq or Gemini as LLM providers
-- 🔎 Query inspector for vectorstore transparency
-- 🧠 RAG with LangChain + ChromaDB
-- 📦 Streamlit frontend, FastAPI backend
-- 🧪 Token-based chunking for LLM precision
-- 💬 Downloadable chat history
-- 🧰 Tools for reset, undo, clear
-- 🌐 Fully API-driven interaction
+RAG PDFBot V3 is a production-ready Retrieval-Augmented Generation (RAG) chatbot designed for intelligent PDF interaction using Large Language Models and vector-based semantic retrieval.
+
+This version introduces a modular architecture with a clear separation between frontend and backend systems using Streamlit and FastAPI, enabling scalability, maintainability, and real-world deployment readiness.
+
+The application allows users to upload multiple PDF documents and perform context-aware conversational querying with support for multiple LLM providers such as Groq and Gemini.
 
 ---
 
-<details>
-  <summary>🛠️ Tech Stack</summary>
+# ✨ Core Features
 
-- **Frontend**: Streamlit
-- **Backend**: FastAPI
-- **LLMs**: Groq & Gemini via LangChain
-- **Vector DB**: ChromaDB
-- **Embeddings**: HuggingFace & Google GenAI
-- **Chunking**: TokenTextSplitter (was RecursiveCharacterTextSplitter)
-- **Parsing**: PyPDF
-- **Orchestration**: LangChain Retrieval Chain
-
-</details>
+* 📄 Upload & Chat with Multiple PDFs
+* 🧠 Retrieval-Augmented Generation (RAG)
+* ⚡ FastAPI Backend with Streamlit Frontend
+* 🔎 Vector Database Query Inspector
+* 🔗 Groq & Gemini LLM Integration
+* 📚 ChromaDB Vector Storage
+* 💬 Downloadable Chat History
+* 🧩 Token-Based Smart Chunking
+* 🔄 Session Reset & Chat Management Tools
+* 🌐 Fully API-Driven Architecture
 
 ---
 
-## 📦 Installation
+# 🏗️ System Architecture
 
-```bash
-git clone https://github.com/Zlash65/rag-bot-fastapi.git
+![Architecture](/assets/rag-bot-fastapi-architecture.png)
+
+---
+
+# 🛠️ Tech Stack
+
+| Category                 | Technologies              |
+| ------------------------ | ------------------------- |
+| **Programming Language** | Python                    |
+| **Frontend**             | Streamlit                 |
+| **Backend**              | FastAPI                   |
+| **LLMs**                 | Groq, Google Gemini       |
+| **Embeddings**           | HuggingFace, Google GenAI |
+| **Vector Database**      | ChromaDB                  |
+| **Framework**            | LangChain                 |
+| **PDF Parsing**          | PyPDF                     |
+| **Chunking Strategy**    | TokenTextSplitter         |
+
+---
+
+# 📂 Project Structure
+
+```bash id="d6t4pm"
+rag-bot-v3/
+├── client/                         # Streamlit frontend
+│   ├── app.py
+│   ├── components/
+│   ├── state/
+│   └── utils/
+│
+├── server/                         # FastAPI backend
+│   ├── api/
+│   ├── core/
+│   ├── config/
+│   ├── utils/
+│   └── main.py
+│
+├── assets/
+├── README.md
+└── .gitignore
+```
+
+---
+
+# 🚀 Key Improvements in V3
+
+| Feature             | Previous Version     | V3 Architecture            |
+| ------------------- | -------------------- | -------------------------- |
+| Application Design  | Single Streamlit App | Modular Client + Server    |
+| PDF Processing      | UI-Based             | Async FastAPI APIs         |
+| Vector DB Handling  | Frontend Controlled  | Backend Managed            |
+| Model Configuration | Static               | Dynamic Provider Selection |
+| UX/UI               | Basic                | Responsive & Scalable      |
+| Extensibility       | Limited              | Easily Expandable          |
+
+---
+
+# ⚙️ Installation & Setup
+
+## 1️⃣ Clone the Repository
+
+```bash id="yw8b7x"
+git clone https://github.com/Sujald06/rag-bot-fastapi.git
 cd rag-bot-fastapi
 ```
 
-Setup Virtual Environment:
-```bash
+---
+
+## 2️⃣ Create Virtual Environment
+
+```bash id="4fwqqx"
 python3 -m venv venv
+```
+
+### Activate Environment
+
+#### Windows
+
+```bash id="r4zv7k"
+venv\Scripts\activate
+```
+
+#### macOS / Linux
+
+```bash id="3ih9tz"
 source venv/bin/activate
 ```
 
-Install frontend:
+---
 
-```bash
+## 3️⃣ Install Frontend Dependencies
+
+```bash id="kpznkm"
 cd client
-pip3 install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-Install backend:
+---
 
-```bash
+## 4️⃣ Install Backend Dependencies
+
+```bash id="w3gt5m"
 cd ../server
-pip3 install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
 
-## 🔐 API Keys Required
+# 🔐 Environment Variables
 
-- **Groq API key** from [console.groq.com](https://console.groq.com/)
-- **Google Gemini API key** from [ai.google.dev](https://ai.google.dev/)
+Create a `.env` file and configure your API keys:
 
-Create a `.env` file:
-
-```env
-GROQ_API_KEY=your-groq-key
-GOOGLE_API_KEY=your-google-key
+```env id="z7a7cf"
+GROQ_API_KEY=your_groq_api_key
+GOOGLE_API_KEY=your_google_api_key
 ```
 
 ---
 
-## ▶️ Run the Bot
+# ▶️ Running the Application
 
-Start FastAPI backend:
+## Start FastAPI Backend
 
-```bash
-# Terminal 1
+```bash id="o44fj4"
 cd server
 uvicorn main:app --reload
 ```
 
-Start Streamlit frontend:
+---
 
-```bash
-# Terminal 2
+## Start Streamlit Frontend
+
+```bash id="v0l70y"
 cd client
 streamlit run app.py
 ```
 
 ---
 
-<details>
-  <summary>📁 Project Structure</summary>
+# 🔍 Application Views
 
-```bash
-rag-bot-v3/
-├── client/                         # Streamlit Frontend
-│   ├── app.py                      # Main Streamlit entrypoint
-│   ├── components/                 # UI modules
-│   │   ├── chat.py
-│   │   ├── inspector.py
-│   │   └── sidebar.py
-│   ├── state/
-│   │   └── session.py              # Session state manager
-│   ├── utils/
-│   │   ├── api.py                  # Talks to backend
-│   │   ├── config.py               # API_URL and config values
-│   │   └── helpers.py              # API wrappers for frontend
-│   ├── requirements.txt
-│   └── README.md
+## 💬 Chat Interface
 
-├── server/                         # FastAPI Backend
-│   ├── api/
-│   │   ├── routes.py               # API endpoints
-│   │   └── schemas.py              # Pydantic schemas for I/O
-│   ├── core/
-│   │   ├── document_processor.py   # Handles PDF validation and chunking
-│   │   ├── llm_chain_factory.py    # Builds LLM chains and prompts
-│   │   └── vector_database.py      # Embeddings + ChromaDB ops
-│   ├── config/
-│   │   └── settings.py             # App config, model provider setup
-│   ├── utils/
-│   │   └── logger.py               # Logging setup
-│   ├── main.py                     # FastAPI app entrypoint
-│   ├── requirements.txt
-│   └── README.md
-
-├── README.md                       # Root README (overview + instructions)
-├── .gitignore
-```
-
-</details>
+* Conversational PDF interaction
+* Chat history management
+* Downloadable conversations
 
 ---
 
-<details>
-  <summary> 👓 Different Views </summary>
+## 🔬 Vector Inspector
 
-| View | Description |
-|------|-------------|
-| 💬 Chat | Renders chat bubbles, input box, and chat history download |
-| 🔬 Inspector | Renders inspector to test vectorstore responses |
-
-![views](/assets/rag-bot-fastapi-clean-ui-ux.gif)
-
-</details>
+* Inspect vector database retrievals
+* Analyze semantic search responses
+* Debug retrieval quality
 
 ---
 
-<details>
-  <summary>🧼 Tools Panel</summary>
+# 📦 Chat History Export
 
-| Button | Function |
-|----------|--------|
-| 🔄 Reset | Clears session state and reruns app |
-| 🧹 Clear Chat | Clears chat + PDF submission |
-| ↩️ Undo | Removes last question/response |
+Export conversation history in CSV format including:
 
-</details>
+| Question   | Answer      | Provider    | Model      | PDF File      | Timestamp |
+| ---------- | ----------- | ----------- | ---------- | ------------- | --------- |
+| User Query | AI Response | Groq/Gemini | Model Name | Uploaded PDFs | Timestamp |
 
 ---
 
-<details>
-  <summary>📦 Download Chat History</summary>
+# 💡 Real-World Applications
 
-Chat history is saved in the session state and can be exported as a CSV with the following columns:
-
-| Question | Answer | Model Provider | Model Name | PDF File | Timestamp |
-|----------|--------|----------------|------------|---------------------|-----------|
-| What is this PDF about? | This PDF explains... | Groq | llama3-70b-8192 | file1.pdf, file2.pdf | 2025-07-03 21:00:00 |
-
-</details>
+* AI Research Assistants
+* Enterprise Knowledge Systems
+* Legal & Financial Document Analysis
+* Educational AI Tools
+* Internal Organizational Search Systems
+* Secure PDF-Based AI Assistants
 
 ---
 
-<details>
-  <summary>🙏 Acknowledgements</summary>
+# 📈 Future Improvements
 
-- [LangChain](https://www.langchain.com/)
-- [Streamlit](https://streamlit.io/)
-- [Groq](https://console.groq.com/)
-- [Google Gemini](https://ai.google.dev/)
-- [Chroma](https://docs.trychroma.com/)
-
-</details>
+* ✅ Authentication & User Accounts
+* ✅ Cloud Deployment Support
+* ✅ Multi-User Collaboration
+* ✅ Voice-Based Querying
+* ✅ Advanced RAG Monitoring
+* ✅ Streaming AI Responses
 
 ---
 
-## 🧠 New to this Project?
+# 👨‍💻 Maintained By
 
-Start from the basics:
-👉 [Version 1 - rag-bot-basic](https://github.com/Zlash65/rag-bot-basic)
+## Sujal Deshmukh
 
-Understand modular design:
-👉 [Version 2 - rag-bot-chroma](https://github.com/Zlash65/rag-bot-chroma)
+AI/ML Enthusiast focused on building scalable AI systems, intelligent automation tools, and production-ready AI applications.
 
-Then return here for real-world patterns.
+### 🌐 Portfolio
+
+[Portfolio Website](https://sujaldeshmukh.vercel.app/?utm_source=chatgpt.com)
+
+### 🐙 GitHub
+
+[Sujald06 GitHub](https://github.com/Sujald06?utm_source=chatgpt.com)
+
+### 💼 LinkedIn
+
+[Sujal Deshmukh LinkedIn](https://www.linkedin.com/in/sujal-deshmukh-a93060349/?utm_source=chatgpt.com)
+
+### 📧 Email
+
+[sujaldeshmukhwork@gmail.com](mailto:sujaldeshmukhwork@gmail.com)
 
 ---
 
-Happy building! 🛠️
+# 🤝 Contribution
+
+Contributions, issues, and feature requests are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push your branch
+5. Open a Pull Request
+
+---
+
+# ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+---
+
+# 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+ 
